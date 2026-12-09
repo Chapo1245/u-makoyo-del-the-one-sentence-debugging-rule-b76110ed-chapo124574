@@ -1,23 +1,23 @@
-#!/usr/bin/env python3
-"""The One-Sentence Debugging Rule — make.fun entry.
+"""One-sentence debugging rule entry.
 
-Writes one debugging rule (a single sentence) to /output/entry.txt.
-Standard library only; deterministic: the same bytes on every run.
+Writes a single debugging rule (one sentence, under 200 characters)
+to /output/entry.txt. Deterministic: the same bytes on every run.
+Standard library only; no network access, no input files.
 """
 
 import os
 
-RULE = (
-    # One sentence, 136 characters: inside the gate (1-200 chars).
-    "When a call succeeds but nothing changes, print its inputs, "
-    "return value, and side effects, then compare each against "
-    "what you expected."
-)
+# Trap targeted: silent failure — a call that returns success while
+# changing nothing. The move turns it into a loud failure at the
+# exact line, instead of a manual print-and-compare hunt.
+RULE = "If a call should change something, assert the change right after it: a silent failure becomes a loud one at the exact line."
+
+OUTPUT_PATH = "/output/entry.txt"
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as handle:
+    os.makedirs(os.path.dirname(OUTPUT_PATH), exist_ok=True)
+    with open(OUTPUT_PATH, "w", encoding="utf-8") as handle:
         handle.write(RULE)
 
 
